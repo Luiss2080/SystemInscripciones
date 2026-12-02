@@ -1,3 +1,4 @@
+/* global process, console, __dirname */
 // Ejecutor de migrations y seeders (PostgreSQL) con historial. Sin dependencias (usa psql).
 // Uso: node migrar.cjs <status|migrate|seed|fresh>   Variables: DB_NAME, PGHOST, PGPORT, PGUSER, PGPASSWORD, PSQL_BIN
 const { spawnSync } = require('child_process'); const fs = require('fs'); const path = require('path'); const crypto = require('crypto');
