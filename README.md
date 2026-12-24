@@ -21,13 +21,37 @@
 
 ---
 
+## 📱 Capturas
+
+Aplicación compilada y corrida en local con PostgreSQL y los datos ficticios de `prisma/seed.ts`:
+
+<table>
+  <tr>
+    <td align="center" width="50%"><a href="docs/screenshots/inicio.png"><img src="docs/screenshots/inicio.png" width="440" alt="Portada con el catálogo de talleres y cupos libres" /></a><br /><sub>Portada pública con talleres y cupos</sub></td>
+    <td align="center" width="50%"><a href="docs/screenshots/detalle-taller.png"><img src="docs/screenshots/detalle-taller.png" width="440" alt="Detalle de un taller con cupos disponibles y formulario de registro" /></a><br /><sub>Detalle del taller y formulario de inscripción</sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><a href="docs/screenshots/ticket-qr.png"><img src="docs/screenshots/ticket-qr.png" width="440" alt="Pase digital con código QR, asistente, fecha y modalidad" /></a><br /><sub>Pase digital con QR</sub></td>
+    <td align="center" width="50%"><a href="docs/screenshots/certificado-verificado.png"><img src="docs/screenshots/certificado-verificado.png" width="440" alt="Certificado verificado con nombre, taller, horas y código" /></a><br /><sub>Verificador público de certificados</sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><a href="docs/screenshots/panel-admin.png"><img src="docs/screenshots/panel-admin.png" width="440" alt="Panel administrativo con métricas e inscripciones recientes" /></a><br /><sub>Panel con métricas e inscripciones recientes</sub></td>
+    <td align="center" width="50%"><a href="docs/screenshots/checkin-qr.png"><img src="docs/screenshots/checkin-qr.png" width="440" alt="Pantalla de check-in con lector QR, validación manual y bitácora" /></a><br /><sub>Check-in por cámara o por folio</sub></td>
+  </tr>
+  <tr>
+    <td colspan="2" align="center" width="50%"><a href="docs/screenshots/ticket-movil.png"><img src="docs/screenshots/ticket-movil.png" width="260" alt="Pase digital en una pantalla móvil" /></a><br /><sub>El pase en móvil</sub></td>
+  </tr>
+</table>
+
+---
+
 ## 🚀 Características Principales
 
 ### 🌐 Portal Público de Asistentes
 - **Catálogo de Eventos Técnicos:** Talleres prácticos hands-on, masterclasses y conferencias con filtros dinámicos y aforo en tiempo real.
 - **Detalle Granular del Taller (`/eventos/[slug]`):** Temario modular, prerrequisitos de hardware/software, ponente y recursos preparatorios (GitHub, slides).
 - **Inscripción Transaccional:** Validación estricta con Zod y transacciones ACID en PostgreSQL para evitar condiciones de carrera o sobrecupo.
-- **Pase Digital con QR Único (`/tickets/[code]`):** Ticket estilo credencial técnica con código QR vectorizado, firmado con hash SHA-256 para validación instantánea.
+- **Pase Digital con QR Único (`/tickets/[code]`):** Ticket estilo credencial técnica con código QR vectorizado que incluye un identificador aleatorio de 24 bytes, contrastado con la base de datos al validar.
 - **Verificador Oficial de Certificados (`/verificar` y `/verificar/[code]`):** Portal público para que reclutadores o instituciones verifiquen la autenticidad y horas académicas de los certificados emitidos.
 
 ### 🛡️ Panel Administrativo del Ingeniero Organizador
@@ -63,7 +87,7 @@ SystemInscripciones/
 │       └── spec.md              # Especificación Formal SDD (18 Requisitos Funcionales y Modelo ER)
 ├── prisma/
 │   ├── schema.prisma            # Esquema relacional PostgreSQL (users, events, registrations, tickets, etc.)
-│   ├── seed.ts                  # Datos semilla (Admin, 3 eventos iniciales y asistente de prueba)
+│   ├── seed.ts                  # Datos semilla (admin, docentes, staff, 6 eventos y 14 inscripciones ficticias)
 │   └── migrations/              # Migraciones versionadas de base de datos
 ├── src/
 │   ├── actions/                 # Server Actions transaccionales (registro, check-in, auth, certificados)
@@ -120,7 +144,7 @@ Para validar todos los requisitos funcionales del sistema (bloqueo por cupos ago
 ```bash
 npm run test:sdd
 ```
-La suite cubre los requisitos funcionales críticos y se ejecuta también en CI al abrir un pull request.
+La suite cubre los requisitos funcionales críticos y necesita una base PostgreSQL con las migraciones aplicadas (verificado en local: 8 de 8 comprobaciones pasan). Hoy se ejecuta a mano: el workflow de CI (`.github/workflows/ci.yml`) solo genera el cliente de Prisma y comprueba los tipos con `tsc --noEmit`.
 
 ---
 
