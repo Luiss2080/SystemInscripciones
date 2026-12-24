@@ -10,42 +10,46 @@
   <img src="https://img.shields.io/badge/licencia-MIT-yellow?style=for-the-badge" alt="Licencia MIT" />
   <img src="https://img.shields.io/badge/PRs-bienvenidos-brightgreen?style=for-the-badge" alt="PRs bienvenidos" />
   <p>
-    <a href="#-características-principales">Características</a> ·
-    <a href="#-stack-tecnológico">Stack</a> ·
-    <a href="#-estructura-del-proyecto">Estructura</a> ·
-    <a href="#-configuración-y-puesta-en-marcha">Puesta en marcha</a> ·
-    <a href="#-pruebas-automatizadas">Pruebas</a> ·
+    <a href="#-inicio-rápido">Inicio rápido</a> ·
+    <a href="#-características">Características</a> ·
+    <a href="#️-arquitectura">Arquitectura</a> ·
+    <a href="#-pruebas">Pruebas</a> ·
+    <a href="#-lo-que-todavía-no-existe">Limitaciones</a> ·
     <a href="#-contribuir">Contribuir</a>
   </p>
 </div>
 
 ---
 
-## 📱 Capturas
+## 🎬 Vista rápida
 
 Aplicación compilada y corrida en local con PostgreSQL y los datos ficticios de `prisma/seed.ts`:
 
 <table>
   <tr>
-    <td align="center" width="50%"><a href="docs/screenshots/inicio.png"><img src="docs/screenshots/inicio.png" width="440" alt="Portada con el catálogo de talleres y cupos libres" /></a><br /><sub>Portada pública con talleres y cupos</sub></td>
-    <td align="center" width="50%"><a href="docs/screenshots/detalle-taller.png"><img src="docs/screenshots/detalle-taller.png" width="440" alt="Detalle de un taller con cupos disponibles y formulario de registro" /></a><br /><sub>Detalle del taller y formulario de inscripción</sub></td>
-  </tr>
-  <tr>
-    <td align="center" width="50%"><a href="docs/screenshots/ticket-qr.png"><img src="docs/screenshots/ticket-qr.png" width="440" alt="Pase digital con código QR, asistente, fecha y modalidad" /></a><br /><sub>Pase digital con QR</sub></td>
-    <td align="center" width="50%"><a href="docs/screenshots/certificado-verificado.png"><img src="docs/screenshots/certificado-verificado.png" width="440" alt="Certificado verificado con nombre, taller, horas y código" /></a><br /><sub>Verificador público de certificados</sub></td>
-  </tr>
-  <tr>
-    <td align="center" width="50%"><a href="docs/screenshots/panel-admin.png"><img src="docs/screenshots/panel-admin.png" width="440" alt="Panel administrativo con métricas e inscripciones recientes" /></a><br /><sub>Panel con métricas e inscripciones recientes</sub></td>
-    <td align="center" width="50%"><a href="docs/screenshots/checkin-qr.png"><img src="docs/screenshots/checkin-qr.png" width="440" alt="Pantalla de check-in con lector QR, validación manual y bitácora" /></a><br /><sub>Check-in por cámara o por folio</sub></td>
-  </tr>
-  <tr>
-    <td colspan="2" align="center" width="50%"><a href="docs/screenshots/ticket-movil.png"><img src="docs/screenshots/ticket-movil.png" width="260" alt="Pase digital en una pantalla móvil" /></a><br /><sub>El pase en móvil</sub></td>
+    <td align="center" valign="top" width="100%"><a href="docs/screenshots/inicio.png"><img src="docs/screenshots/inicio.png" width="100%" alt="Portada con el catálogo de talleres y cupos libres" /></a><br /><sub>Portada pública con talleres y cupos</sub></td>
   </tr>
 </table>
 
----
+<table>
+  <tr>
+    <td align="center" valign="top" width="50%"><a href="docs/screenshots/detalle-taller.png"><img src="docs/screenshots/detalle-taller.png" width="100%" alt="Detalle de un taller con cupos disponibles y formulario de registro" /></a><br /><sub>Detalle del taller y formulario de inscripción</sub></td>
+    <td align="center" valign="top" width="50%"><a href="docs/screenshots/ticket-qr.png"><img src="docs/screenshots/ticket-qr.png" width="100%" alt="Pase digital con código QR, asistente, fecha y modalidad" /></a><br /><sub>Pase digital con QR</sub></td>
+  </tr>
+  <tr>
+    <td align="center" valign="top" width="50%"><a href="docs/screenshots/certificado-verificado.png"><img src="docs/screenshots/certificado-verificado.png" width="100%" alt="Certificado verificado con nombre, taller, horas y código" /></a><br /><sub>Verificador público de certificados</sub></td>
+    <td align="center" valign="top" width="50%"><a href="docs/screenshots/panel-admin.png"><img src="docs/screenshots/panel-admin.png" width="100%" alt="Panel administrativo con métricas e inscripciones recientes" /></a><br /><sub>Panel con métricas e inscripciones recientes</sub></td>
+  </tr>
+</table>
 
-## 🚀 Características Principales
+<table>
+  <tr>
+    <td align="center" valign="top" width="74%"><a href="docs/screenshots/checkin-qr.png"><img src="docs/screenshots/checkin-qr.png" width="100%" alt="Pantalla de check-in con lector QR, validación manual y bitácora" /></a><br /><sub>Check-in por cámara o por folio</sub></td>
+    <td align="center" valign="top" width="26%"><a href="docs/screenshots/ticket-movil.png"><img src="docs/screenshots/ticket-movil.png" width="100%" alt="Pase digital en una pantalla móvil" /></a><br /><sub>El pase en móvil</sub></td>
+  </tr>
+</table>
+
+## ✨ Características
 
 ### 🌐 Portal Público de Asistentes
 - **Catálogo de Eventos Técnicos:** Talleres prácticos hands-on, masterclasses y conferencias con filtros dinámicos y aforo en tiempo real.
@@ -62,9 +66,15 @@ Aplicación compilada y corrida en local con PostgreSQL y los datos ficticios de
 - **Directorio de Asistentes (`/admin/asistentes`):** Búsqueda instantánea, check-in manual y exportación masiva a formato CSV.
 - **Emisión de Certificados Digitales (`/admin/certificados`):** Generación automática de códigos de certificación oficial para todos los asistentes que completaron el check-in.
 
----
+## 🏗️ Arquitectura
 
-## 🧰 Stack Tecnológico
+```mermaid
+flowchart LR
+    W["Páginas<br/>Next.js App Router"] --> A["Server Actions<br/>src/actions"]
+    A --> V["Validación<br/>Zod"]
+    V --> P["Prisma"]
+    P --> D[("PostgreSQL")]
+```
 
 | Capa | Tecnología |
 | :--- | :--- |
@@ -78,7 +88,7 @@ Aplicación compilada y corrida en local con PostgreSQL y los datos ficticios de
 
 ---
 
-## 📂 Estructura del Proyecto
+### 📂 Estructura
 
 ```
 SystemInscripciones/
@@ -105,9 +115,7 @@ SystemInscripciones/
     └── sdd-validation.ts        # Suite de pruebas automatizadas E2E de reglas de negocio
 ```
 
----
-
-## 🔧 Configuración y Puesta en Marcha
+## 🚀 Inicio rápido
 
 ### 1. Variables de Entorno (`.env`)
 Asegúrate de que el archivo `.env` contenga la cadena de conexión a PostgreSQL:
@@ -136,9 +144,7 @@ La aplicación estará disponible en [http://localhost:3000](http://localhost:30
 - **URL:** [http://localhost:3000/admin](http://localhost:3000/admin)
 - **Credenciales:** las que definiste en `INITIAL_ADMIN_EMAIL` e `INITIAL_ADMIN_PASSWORD` dentro de tu `.env` (el seed las usa para crear el primer administrador). No subas ese archivo al repositorio.
 
----
-
-## 🧪 Pruebas Automatizadas
+## 🧪 Pruebas
 
 Para validar todos los requisitos funcionales del sistema (bloqueo por cupos agotados, prevención de duplicidad, check-in y certificación):
 ```bash
@@ -146,21 +152,26 @@ npm run test:sdd
 ```
 La suite cubre los requisitos funcionales críticos y necesita una base PostgreSQL con las migraciones aplicadas (verificado en local: 8 de 8 comprobaciones pasan). Hoy se ejecuta a mano: el workflow de CI (`.github/workflows/ci.yml`) solo genera el cliente de Prisma y comprueba los tipos con `tsc --noEmit`.
 
----
+## 🔒 Seguridad
 
----
+- Contraseñas con `bcryptjs` y sesión de administrador con JWT en una cookie `HttpOnly`.
+- Los formularios se validan en el servidor con Zod.
+- Cambia `JWT_SECRET` y la clave inicial del administrador antes de publicar.
+- **El seed crea cuentas de docente y staff con contraseñas fijas que están en el código** (`prisma/seed.ts`): úsalo solo en desarrollo o cámbialas.
+- Los problemas de seguridad se informan según la [política de seguridad](SECURITY.md).
+
+## 🚧 Lo que todavía no existe
+
+- La suite `test:sdd` no corre en la integración continua: hay que ejecutarla a mano con una base PostgreSQL.
+- La CI solo genera el cliente de Prisma y comprueba los tipos.
 
 ## 🤝 Contribuir
 
 ¡Las contribuciones son bienvenidas! Lee la [guía de contribución](CONTRIBUTING.md) y el [código de conducta](CODE_OF_CONDUCT.md) antes de abrir un PR. Para bugs o ideas abre un issue; los problemas de seguridad se reportan según la [política de seguridad](SECURITY.md). ¿Dudas? Mira [SUPPORT.md](SUPPORT.md). Los cambios por versión están en el [CHANGELOG](CHANGELOG.md).
 
----
-
 ## 📄 Licencia
 
 Distribuido bajo la licencia [MIT](LICENSE).
-
----
 
 <div align="center">
   <sub>Hecho por <a href="https://github.com/Luiss2080">Luiss2080</a></sub>
