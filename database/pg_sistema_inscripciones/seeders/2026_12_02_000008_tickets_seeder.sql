@@ -23,7 +23,7 @@ INSERT INTO public.tickets (id, registration_id, ticket_code, qr_hash, issued_at
 	('79841369-f6d0-4fca-8b99-7ecc1021df59', '196c48d0-c971-43e5-bc4a-b7d0024925c4', 'TCK-ENG-84927', 'hash-ticket-camila-antezana-84927', '2026-11-13 15:07:47.98'),
 	('0cdb5f43-65e3-4fcb-99d5-5316ad77d311', '69e6ed9a-85ee-46b4-b66e-058dc37db25a', 'TCK-ENG-84928', 'hash-ticket-gabriel-arce-84928', '2026-11-13 15:07:47.983'),
 	('d0991e21-7617-4e99-95ac-aef72c63ed1a', 'ce8fc2e6-f27f-4899-967a-124db778b7da', 'TCK-ENG-84929', 'hash-ticket-natalia-salvatierra-84929', '2026-11-13 15:07:47.985'),
-	('0f0c42ff-125f-4da3-87f4-671dcd0260d1', '97489223-2e3a-4cfa-89f1-31abcd92dd0f', 'TCK-ENG-84930', 'hash-ticket-rodrigo-paz-84930', '2026-11-13 15:07:47.987'),
+	('0f0c42ff-125f-4da3-87f4-671dcd0260d1', '97489223-2e3a-4cfa-89f1-31abcd92dd0f', 'TCK-ENG-84930', 'hash-ticket-ruben-ejemplo-84930', '2026-11-13 15:07:47.987'),
 	('94ff5ac4-fee3-4685-bba9-643858a5b725', '096dd13a-a01a-4dfd-8589-fa9d1fde886b', 'TCK-ENG-84931', 'hash-ticket-mariana-guzman-84931', '2026-11-13 15:07:47.99'),
-	('4307b966-8738-46aa-af28-0493252f12c5', '9e991aa0-0981-40de-a0f4-13efbf82c796', 'TCK-ENG-84932', 'hash-ticket-jorge-quiroga-84932', '2026-11-13 15:07:47.993'),
+	('4307b966-8738-46aa-af28-0493252f12c5', '9e991aa0-0981-40de-a0f4-13efbf82c796', 'TCK-ENG-84932', 'hash-ticket-julia-muestra-84932', '2026-11-13 15:07:47.993'),
 	('e8e2f687-d064-41f7-8e55-369ada7a19a2', 'ad935616-da6d-4315-b0a3-d7597666ac42', 'TCK-ENG-84933', 'hash-ticket-elena-cespedes-84933', '2026-11-13 15:07:47.995');
